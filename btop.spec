@@ -2,12 +2,12 @@
 
 Name:           btop
 Version:        1.4.8
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Modern and colorful command line resource monitor that shows usage and stats
 
 # The entire source code is ASL 2.0 except:
 # include/widechar_width.hpp - Public Domain
-License:        Apache-2.0 AND LicenseRef-Fedora-Public-Domain
+License:        Apache-2.0 AND LicenseRef-Public-Domain
 URL:            https://github.com/aristocratos/btop
 Source:         %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
@@ -36,7 +36,6 @@ BuildRequires:  gcc-toolset-14-binutils
 %if %{is_amzn}
 BuildRequires:  gcc14
 BuildRequires:  gcc14-c++
-BuildRequires:  rocm-smi-devel
 %endif
 
 Requires:       hicolor-icon-theme
@@ -88,4 +87,4 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/btop.desktop
 %{_datadir}/applications/btop.desktop
 %{_datadir}/btop
 %{_datadir}/icons/hicolor/*/apps/btop.*
-%{_mandir}/man1/%{name}.1.gz
+%{_mandir}/man1/%{name}.1*
